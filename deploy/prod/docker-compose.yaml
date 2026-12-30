@@ -1,0 +1,24 @@
+services:
+  webhook-router:
+    image: registry.bitscollision.net/webhook-router-prod:latest
+    # Host network: Redis and the target services are reached on the host's localhost.
+    network_mode: host
+    env_file: .env
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: ${ASPNETCORE_URLS:-http://127.0.0.1:5180}
+      ASPNETCORE_HTTP_PORTS: ""
+    volumes:
+      # The server's own settings (routes, HyperPay secret) replace the copy baked into the image.
+      - ./appsettings.json:/app/appsettings.json:ro
+    mem_limit: 512m
+    read_only: true
+    tmpfs: /tmp
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
