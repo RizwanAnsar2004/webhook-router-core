@@ -29,6 +29,7 @@ HyperPay ──► POST /v1/api/webhooks/hyperpay ──► 200
 | `Hangfire:RedisPrefix` | `webhookrouter:hangfire:` |
 | `Hangfire:RetryAttempts` / `RetryDelaysInSeconds` | Retries when a target fails (non-2xx, timeout or unreachable) |
 | `Hangfire:DashboardEnabled` | Serves `/hangfire`. Off by default. |
+| `Hangfire:DashboardUsername` / `DashboardPassword` | Login for the dashboard. Leave both empty to allow only local (SSH tunnel) access. |
 
 Retry behaviour:
 

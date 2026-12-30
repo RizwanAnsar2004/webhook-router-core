@@ -28,6 +28,8 @@ builder.Services.AddOptions<RoutingSettings>()
 var hangfireSettings = builder.Configuration.GetSection("Hangfire").Get<HangfireSettings>() ?? new HangfireSettings();
 var redisConnection = builder.Configuration.GetConnectionString("Redis")
     ?? throw new InvalidOperationException("ConnectionStrings:Redis is not configured.");
+if (string.IsNullOrEmpty(hangfireSettings.DashboardUsername) != string.IsNullOrEmpty(hangfireSettings.DashboardPassword))
+    throw new InvalidOperationException("Set both Hangfire:DashboardUsername and Hangfire:DashboardPassword, or neither.");
 #endregion
 
 #region Hangfire
@@ -78,6 +80,10 @@ app.MapControllers();
 app.MapGet("/v1/api/health", () => new { Status = "Running", Message = "Webhook router is up!" })
     .WithSummary("Health check");
 
-if (hangfireSettings.DashboardEnabled) app.MapHangfireDashboard("/hangfire");
+if (hangfireSettings.DashboardEnabled)
+    app.MapHangfireDashboard("/hangfire", new DashboardOptions
+    {
+        Authorization = [new HangfireDashboardAuthFilter(hangfireSettings.DashboardUsername, hangfireSettings.DashboardPassword)]
+    });
 
 app.Run();

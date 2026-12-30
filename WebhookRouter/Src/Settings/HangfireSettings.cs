@@ -13,4 +13,6 @@ public class HangfireSettings
         => RetryDelaysInSeconds.Length > 0 ? RetryDelaysInSeconds : DefaultRetryDelaysInSeconds;
     public int SchedulePollingSeconds { get; set; } = 5;
     public bool DashboardEnabled { get; set; }
+    public string DashboardUsername { get; set; } = string.Empty;
+    public string DashboardPassword { get; set; } = string.Empty;
 }
